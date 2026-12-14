@@ -2,20 +2,30 @@
 
 Video Games!
 
-## What we're working on
+A gaming community that plays together and builds small tools for its games.
 
-### Archipelago multiworlds
+## Archipelago
 
-We organize seasonal [Archipelago](https://archipelago.gg/) sessions where players explore different games together in one connected multiworld. Our [Archipelago repository](https://github.com/awepeeps/archipelago) holds player configurations, setup guides, and session records.
+[Archipelago](https://archipelago.gg/) links many different games into one shared multiworld.
 
-### Minecraft
+- [archipelago](https://github.com/awepeeps/archipelago): player settings, guides and records for each season. Playing with us? Start with the [player guide](https://github.com/awepeeps/archipelago/blob/main/docs/player-guide.md).
+- [awepeeps-bridgeipelago](https://github.com/awepeeps/awepeeps-bridgeipelago): our fork of the Discord bot that posts item checks and deaths as we play.
 
-We're building a community Minecraft setup with Java and Bedrock cross-play, repeatable seasons, and documented server operations. Hosting configuration and administration details are maintained privately.
+## Minecraft
 
-## Getting started
+We run a Paper server that Java and Bedrock players share.
 
-- **Playing Archipelago?** Start with the [repository README](https://github.com/awepeeps/archipelago#readme), then follow the setup notes for your season and game.
-- **Contributing?** Read the repository's contribution guidance and keep changes focused on the relevant session or project.
-- **Game files and credentials:** Keep ROMs, credentials, and private session data out of public repositories.
+- [bluemap-compass](https://github.com/awepeeps/bluemap-compass): turn lodestones and banners into waypoints you can follow with a compass.
+- [chestcleaner](https://github.com/awepeeps/chestcleaner): sort a chest by sneaking and right-clicking it with a brush.
+- [spawn-kit](https://github.com/awepeeps/spawn-kit): a protected spawn area and an optional one-time starter chest.
+- [minecraft-setup](https://github.com/awepeeps/minecraft-setup): templates and guides to run a server like ours.
 
-This organization is the home for Awepeeps' shared gaming projects and documentation.
+`bluemap-compass` and `chestcleaner` are our maintained forks of other people's plugins; each README credits the original.
+
+## World of Warcraft
+
+- [wow-forever-guild-report](https://github.com/awepeeps/wow-forever-guild-report): builds a guild roster spreadsheet from Blizzard's API.
+
+## Contributing
+
+Read the repository's README and contribution guide first. Never put ROMs, passwords or private session data in a public repository.
