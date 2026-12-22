@@ -64,6 +64,10 @@ Dependency updates: native auto-merge merges Dependabot minor and patch pull
 requests once every check on the exact head commit has passed (C3.3). Major
 updates are never auto-merged.
 
+GitHub Actions updates cool down for 7 days (`default-days: 7`) in every repository (owner
+decision 2026-12-21). Dependabot rejects the `semver-*-days` keys there, so C3.2's patch and
+major periods do not apply to actions.
+
 Security, on every public repository: secret scanning and push protection on;
 CodeQL default setup on; no `codeql.yml` file unless default setup cannot
 express the needed query set, recorded in `docs/exceptions.md`.
