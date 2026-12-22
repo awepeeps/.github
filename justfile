@@ -37,7 +37,7 @@ hooks:
 agent-files:
     bun scripts/agent-files.ts
 
-# Compare standards/core.md with the other four owner copies.
+# Compare standards/core.md with the other personal owners' copies. Work-side copies are not checked.
 core-drift:
     bun scripts/core-drift.ts
 

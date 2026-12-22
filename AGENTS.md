@@ -27,7 +27,7 @@ repository standard shared by the five owner accounts.
 - `just check` runs what CI requires (formatting plus the required-file check).
 - `just hooks` points Git at the committed `.githooks` directory.
 - `just agent-files` fails when `.agents/skills` and `.claude/skills` differ.
-- `just core-drift` compares the core copy with the other four owners.
+- `just core-drift` compares the core copy with the other two personal owners. The work-side copies are deliberately not checked; the homelab owner can ask for a one-time look.
 
 ## Rules
 
