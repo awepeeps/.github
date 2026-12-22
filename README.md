@@ -21,6 +21,6 @@ Workflows, branch protection, repository settings, and agent instructions requir
 
 - [`standards/core.md`](standards/core.md) — the shared core, byte-identical in all five owner `.github` repositories.
 - [`standards/owner.md`](standards/owner.md) — scope, protection, required checks and owner rules for `awepeeps`.
-- `just core-drift` compares this core copy with the other four owners.
+- `just core-drift` compares this core copy with the other two personal owners. The work-side copies are deliberately not checked; the homelab owner can ask for a one-time look.
 
 See [GitHub's default community health file documentation](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).
