@@ -24,6 +24,7 @@ lint:
 # Check the required community and standard files.
 test:
     bun scripts/check.ts
+    bun test ./scripts/
 
 # Everything CI requires.
 check: fmt-check lint test

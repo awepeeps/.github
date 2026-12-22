@@ -44,3 +44,4 @@ exits 1 on a gap. `just fleet-audit --timing` adds the C5.1 median pull request 
 `--owner <owner>` narrows the scope and `--json` prints machine output. Rows in a repository's
 `docs/exceptions.md` are reported as excepted, not failures. The audit is read-only, needs `gh`
 logged in as both accounts, and runs locally rather than in CI.
+It reads only `deathpie`, `awepeeps` and `sakuragaoka-homelab`; do not add a work owner.
