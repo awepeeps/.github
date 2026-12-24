@@ -24,7 +24,7 @@ repository standard shared by the five owner accounts.
 - `just fmt`, `just fmt-check` format the files this repository owns.
   `standards/core.md`, `scripts/core-drift.ts` and `profile/README.md` are
   excluded in `.formatignore`.
-- `just check` runs what CI requires (formatting plus the required-file check).
+- `just check` runs formatting, lint and the tests. No CI workflow runs it here, so run it before a pull request.
 - `just hooks` points Git at the committed `.githooks` directory.
 - `just agent-files` fails when `.agents/skills` and `.claude/skills` differ.
 - `just core-drift` compares the core copy with the other two personal owners. The work-side copies are deliberately not checked; the homelab owner can ask for a one-time look.

@@ -127,7 +127,7 @@ What `just check` runs, by repository kind:
 | Java plugin       | `bluemap-compass`, `chestcleaner`, `nicknames`, `spawn-kit` | `fmt-check`, `test`, `build` — JDK 25 Temurin, Gradle wrapper (`chestcleaner` keeps upstream Maven), one build per pull request                                                                |
 | Python and shell  | `minecraft-setup`, `archipelago`, `awepeeps-bridgeipelago`  | `fmt-check`, `lint`, `test` — shellcheck and YAML validation in `minecraft-setup`; the repository validator and `compileall` in `archipelago`; `unittest discover` in `awepeeps-bridgeipelago` |
 | TypeScript        | `wow-forever-guild-report`                                  | `fmt-check`, `lint`, `typecheck`, `test`                                                                                                                                                       |
-| No required check | `.github`, `minecraft-deployment`, `test-discord`           | No ruleset applies. `minecraft-deployment` and `test-discord` get `check` and `secrets` with their first workflow; `.github` has only the recipes in its `justfile`.                           |
+| No required check | `.github`, `minecraft-deployment`, `test-discord` | `.github` has `protect-main` without a required check, and only the recipes in its `justfile`. `minecraft-deployment` and `test-discord` are private, so no ruleset applies; their workflows run `check` and `secrets`. |
 
 The reproducibility job is not required. It builds twice, compares the two
 artifacts with `cmp`, and prints the SHA-256 to the job summary. It runs on
