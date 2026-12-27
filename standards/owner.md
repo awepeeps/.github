@@ -42,7 +42,7 @@ One ruleset named `protect-main`, targeting the default branch
 | Rule                                  | Value                                                                                                                   |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Require a pull request before merging | on, **0** required approvals                                                                                            |
-| Required status checks                | `check` and `secrets` where the repository runs those jobs (see [Required checks](#required-checks)); none in `.github` |
+| Required status checks                | `check` where a public repository runs it, with `secrets` while that is a separate job (see [Required checks](#required-checks)); none in `.github` |
 | Require branches to be up to date     | off; `update branch` is available when a rebase is needed                                                               |
 | Require signed commits                | on (C2.7)                                                                                                               |
 | Block force pushes                    | on                                                                                                                      |
@@ -102,7 +102,8 @@ Free private repositories have no GitHub secret scanning or CodeQL, so
 - **C1.5** — Issues are on. Wiki and Projects are off. Discussions are on only
   in `archipelago`, where sessions are coordinated; everywhere else they are
   off. A fork that sends bugs upstream states that in its README and records
-  the issue setting in `docs/exceptions.md`.
+  the issue setting in `docs/exceptions.md`. Exception (2026-12-26): Issues stay
+  off on the forks `awepeeps-bridgeipelago` and `chestcleaner`.
 - **C2.7** — Commits are signed. The owner's local Git config signs with SSH
   (`gpg.format = ssh`), so owner commits are signed. Friends contributing by
   pull request do not have to sign: the squash commit is created and signed by
@@ -114,6 +115,10 @@ Free private repositories have no GitHub secret scanning or CodeQL, so
 Required check names are identical in every repository, so the ruleset contents
 are copyable. Where a repository runs the jobs, both checks run on the pull
 request head and in parallel.
+
+Private repositories run one job, `check`, which includes the secret scan and the
+hook assertions: GitHub bills every job as at least one minute. Automerge waits for
+`check` and for every other check to finish.
 
 | Check     | Job       | Recipe         | Scope                                                                 |
 | --------- | --------- | -------------- | --------------------------------------------------------------------- |
@@ -127,7 +132,7 @@ What `just check` runs, by repository kind:
 | Java plugin       | `bluemap-compass`, `chestcleaner`, `nicknames`, `spawn-kit` | `fmt-check`, `test`, `build` — JDK 25 Temurin, Gradle wrapper (`chestcleaner` keeps upstream Maven), one build per pull request                                                                |
 | Python and shell  | `minecraft-setup`, `archipelago`, `awepeeps-bridgeipelago`  | `fmt-check`, `lint`, `test` — shellcheck and YAML validation in `minecraft-setup`; the repository validator and `compileall` in `archipelago`; `unittest discover` in `awepeeps-bridgeipelago` |
 | TypeScript        | `wow-forever-guild-report`                                  | `fmt-check`, `lint`, `typecheck`, `test`                                                                                                                                                       |
-| No required check | `.github`, `minecraft-deployment`, `test-discord` | `.github` has `protect-main` without a required check, and only the recipes in its `justfile`. `minecraft-deployment` and `test-discord` are private, so no ruleset applies; their workflows run `check` and `secrets`. |
+| No required check | `.github`, `minecraft-deployment`, `test-discord` | `.github` has `protect-main` without a required check, and only the recipes in its `justfile`. `minecraft-deployment` and `test-discord` are private, so no ruleset applies; their workflows run the one `check` job. |
 
 The reproducibility job is not required. It builds twice, compares the two
 artifacts with `cmp`, and prints the SHA-256 to the job summary. It runs on
