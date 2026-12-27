@@ -22,7 +22,7 @@ All 13 repositories owned by `awepeeps`, as listed by
 | `chestcleaner`             | public fork      | Paper plugin                   | Keeps upstream GPL-3.0.                                             |
 | `nicknames`                | private          | Paper plugin                   | Never published to a public jar host.                               |
 | `spawn-kit`                | public           | Paper plugin                   |                                                                     |
-| `test-discord`             | private          | Discord staging tooling        | Production guild is read-only.                                      |
+| `discord-servers`          | private          | Discord staging tooling        | Production guild is read-only.                                      |
 | `wow-forever-guild-report` | public           | TypeScript CLI and report      | Refreshes a configured Google Sheet after merges.                   |
 | `navigator`                | public, archived | retired Paper plugin           | Replaced by `bluemap-compass`.                                      |
 | `whitelist-gate`           | public, archived | retired Paper plugin           | Replaced by the native Paper/Floodgate whitelist.                   |
@@ -31,7 +31,7 @@ All 13 repositories owned by `awepeeps`, as listed by
 
 The organization is on **GitHub Free**. Branch rulesets work on public
 repositories only. The three private repositories (`minecraft-deployment`,
-`nicknames`, `test-discord`) cannot be protected on Free, so there C2.1 is
+`nicknames`, `discord-servers`) cannot be protected on Free, so there C2.1 is
 enforced by a local hook plus a detective workflow.
 
 ### Public repositories
@@ -74,7 +74,7 @@ express the needed query set, recorded in `docs/exceptions.md`.
 
 ### Private repositories
 
-`minecraft-deployment`, `nicknames` and `test-discord` use three controls:
+`minecraft-deployment`, `nicknames` and `discord-servers` use three controls:
 
 1. `hooks/core.yml` and `hooks/owner.yml`, loaded through Lefthook at the
    `hooks-v5` tag and installed by `just hooks`, refuse any push to
@@ -132,7 +132,7 @@ What `just check` runs, by repository kind:
 | Java plugin       | `bluemap-compass`, `chestcleaner`, `nicknames`, `spawn-kit` | `fmt-check`, `test`, `build` — JDK 25 Temurin, Gradle wrapper (`chestcleaner` keeps upstream Maven), one build per pull request                                                                |
 | Python and shell  | `minecraft-setup`, `archipelago`, `awepeeps-bridgeipelago`  | `fmt-check`, `lint`, `test` — shellcheck and YAML validation in `minecraft-setup`; the repository validator and `compileall` in `archipelago`; `unittest discover` in `awepeeps-bridgeipelago` |
 | TypeScript        | `wow-forever-guild-report`                                  | `fmt-check`, `lint`, `typecheck`, `test`                                                                                                                                                       |
-| No required check | `.github`, `minecraft-deployment`, `test-discord` | `.github` has `protect-main` without a required check, and only the recipes in its `justfile`. `minecraft-deployment` and `test-discord` are private, so no ruleset applies; their workflows run the one `check` job. |
+| No required check | `.github`, `minecraft-deployment`, `discord-servers` | `.github` has `protect-main` without a required check, and only the recipes in its `justfile`. `minecraft-deployment` and `discord-servers` are private, so no ruleset applies; their workflows run the one `check` job. |
 
 The reproducibility job is not required. It builds twice, compares the two
 artifacts with `cmp`, and prints the SHA-256 to the job summary. It runs on
@@ -162,7 +162,7 @@ network:
 | `wow-forever-guild-report` | `audit` | `npm audit` needs the registry.               | 0.2 s            |
 | every repository           | `hooks` | A hook cannot validate its own merged config. |                  |
 
-The private repositories (`nicknames`, `minecraft-deployment`, `test-discord`) have no ruleset
+The private repositories (`nicknames`, `minecraft-deployment`, `discord-servers`) have no ruleset
 on the current plan, so nothing is a required check there. They record C5.8 in
 `docs/exceptions.md` with a 2027-03-01 revisit.
 
@@ -266,7 +266,7 @@ first CI change in each repository).
 | `chestcleaner`              | 35 s      | Issues off; wiki and Projects on; no `protect-main`; no `dependabot.yml`; no CodeQL or secret scanning; no `justfile`, `mise.toml`; reproducibility job on every PR; `delete_branch_on_merge` off.                                                                                                 | Enable issues (or record it), add the ruleset and settings, Dependabot, CodeQL, secret scanning and tooling files; move the second build to `main` and release PRs.                          |
 | `nicknames`                 | 85 s      | Exceeds C5.1: the Linux build and a reproducibility compare run on every PR, and the workflow still carries a Windows build (C5.6). No `protect-main` (private), no hook, guard or automerge; no `dependabot.yml`; no `justfile`, `mise.toml`.                                                 | Drop the Windows build and the cross-OS compare (C5.6); keep one Linux build on PRs and, if reproducibility stays, compare two Linux builds on `main` and release PRs; add the private controls and tooling files; record the resulting median once measured.         |
 | `spawn-kit`                 | 54 s      | No `protect-main`; wiki and Projects on; no `dependabot.yml`; no CodeQL or secret scanning; reproducibility job on every PR; no `justfile`, `mise.toml`; `delete_branch_on_merge` off.                                                                                                             | Add the ruleset and settings, Dependabot, CodeQL, secret scanning and tooling files; move the second build to `main` and release PRs.                                                        |
-| `test-discord`              | no CI     | No `check` or `secrets`, no hook, guard or automerge; standalone `CLAUDE.md` (C8.1); no `justfile`, `mise.toml`, `.editorconfig`; Projects on.                                                                                                                                                     | Add the private controls and a gitleaks diff job; fold `CLAUDE.md` into `AGENTS.md`; wrap the tools in `just` recipes.                                                                       |
+| `discord-servers`           | no CI     | No `check` or `secrets`, no hook, guard or automerge; standalone `CLAUDE.md` (C8.1); no `justfile`, `mise.toml`, `.editorconfig`; Projects on.                                                                                                                                                     | Add the private controls and a gitleaks diff job; fold `CLAUDE.md` into `AGENTS.md`; wrap the tools in `just` recipes.                                                                       |
 | `wow-forever-guild-report`  | 32 s      | Description is empty (C1.2); no `.gitattributes`; no `protect-main`; wiki and Projects on; labels lack `major-update`; Bun 1.4.3 and `just` 1.45.0 differ from the organization pins; no CodeQL or secret scanning; three red CI runs on 2026-11-23.                                               | Set the description; add `.gitattributes`, ruleset, settings, the `major-update` label and CodeQL/secret scanning; pin Bun 1.4.5 and `just` 1.59.0; triage the failing runs.                 |
 | `navigator` (archived)      | n/a       | No `favicon.svg`; issues and Projects still on; no local `SECURITY.md`.                                                                                                                                                                                                                            | The retirement record is complete, so these are low priority; if the repository stays archived, record the icon gap in `docs/exceptions.md` rather than unarchiving.                         |
 | `whitelist-gate` (archived) | n/a       | No `favicon.svg`; tag-pinned actions in a workflow that can no longer run; issues and Projects still on.                                                                                                                                                                                           | Leave archived; record the icon and pinning gaps as accepted for a retired repository.                                                                                                       |
