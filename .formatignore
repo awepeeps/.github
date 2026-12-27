@@ -1,5 +1,5 @@
 # Verbatim copies. standards/core.md and hooks/core.yml must stay byte-identical
-# across the five owner repositories, and scripts/core-drift.ts is copied
+# across the four owner repositories, and scripts/core-drift.ts is copied
 # unchanged.
 standards/core.md
 hooks/core.yml
