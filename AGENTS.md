@@ -6,13 +6,13 @@ Scope: **every file in this repository**.
 
 The organization's default community files (`CONTRIBUTING.md`, `SUPPORT.md`,
 the pull request template, the issue forms) and the profile README, plus the
-repository standard shared by the five owner accounts.
+repository standard shared by the four owner accounts.
 
 ## Standards
 
 - `standards/core.md` is copied byte-for-byte from the shared source. Do not
   edit it. Change it only through one pull request per owner that applies the
-  same bytes to all five `.github` repositories, then run `just core-drift`.
+  same bytes to all four `.github` repositories, then run `just core-drift`.
 - `standards/owner.md` is this owner's profile: scope, protection, required
   checks and owner rules.
 - `scripts/core-drift.ts` is copied unchanged as well.
