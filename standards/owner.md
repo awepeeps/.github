@@ -75,7 +75,8 @@ express the needed query set, recorded in `docs/exceptions.md`.
 
 ### Private repositories
 
-The five private repositories use three controls:
+The five private repositories use three controls (`red-cogs` has no label-driven `automerge.yml`, and
+`discord-servers` still loads the hooks at `hooks-v4`):
 
 1. `hooks/core.yml` and `hooks/owner.yml`, loaded through Lefthook at the
    `hooks-v5` tag and installed by `just hooks`, refuse any push to
