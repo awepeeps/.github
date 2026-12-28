@@ -8,8 +8,8 @@ the owner merges and deploys. [`core.md`](core.md) applies in full unless a
 
 ## Scope
 
-All 13 repositories owned by `awepeeps`, as listed by
-`gh repo list awepeeps --limit 200` on 2026-11-23:
+All 15 repositories owned by `awepeeps`, as listed by
+`gh repo list awepeeps --limit 200` on 2026-12-27:
 
 | Repository                 | Visibility       | Kind                           | Notes                                                               |
 | -------------------------- | ---------------- | ------------------------------ | ------------------------------------------------------------------- |
@@ -23,6 +23,8 @@ All 13 repositories owned by `awepeeps`, as listed by
 | `nicknames`                | private          | Paper plugin                   | Never published to a public jar host.                               |
 | `spawn-kit`                | public           | Paper plugin                   |                                                                     |
 | `discord-servers`          | private          | Discord staging tooling        | Production guild is read-only.                                      |
+| `minecraft-discord-notices` | private | Discord notices tool | Backup results and server notices posted to Discord. |
+| `red-cogs` | private | Red-DiscordBot cogs | |
 | `wow-forever-guild-report` | public           | TypeScript CLI and report      | Refreshes a configured Google Sheet after merges.                   |
 | `navigator`                | public, archived | retired Paper plugin           | Replaced by `bluemap-compass`.                                      |
 | `whitelist-gate`           | public, archived | retired Paper plugin           | Replaced by the native Paper/Floodgate whitelist.                   |
@@ -30,8 +32,7 @@ All 13 repositories owned by `awepeeps`, as listed by
 ## Plan and protection
 
 The organization is on **GitHub Free**. Branch rulesets work on public
-repositories only. The three private repositories (`minecraft-deployment`,
-`nicknames`, `discord-servers`) cannot be protected on Free, so there C2.1 is
+repositories only. The five private repositories (`minecraft-deployment`, `minecraft-discord-notices`, `nicknames`, `discord-servers`, `red-cogs`) cannot be protected on Free, so there C2.1 is
 enforced by a local hook plus a detective workflow.
 
 ### Public repositories
@@ -74,7 +75,8 @@ express the needed query set, recorded in `docs/exceptions.md`.
 
 ### Private repositories
 
-`minecraft-deployment`, `nicknames` and `discord-servers` use three controls:
+The five private repositories use three controls (`red-cogs` has no label-driven `automerge.yml`, and
+`discord-servers` still loads the hooks at `hooks-v4`):
 
 1. `hooks/core.yml` and `hooks/owner.yml`, loaded through Lefthook at the
    `hooks-v5` tag and installed by `just hooks`, refuse any push to
@@ -162,9 +164,11 @@ network:
 | `wow-forever-guild-report` | `audit` | `npm audit` needs the registry.               | 0.2 s            |
 | every repository           | `hooks` | A hook cannot validate its own merged config. |                  |
 
-The private repositories (`nicknames`, `minecraft-deployment`, `discord-servers`) have no ruleset
-on the current plan, so nothing is a required check there. They record C5.8 in
-`docs/exceptions.md` with a 2027-03-01 revisit.
+The private repositories have no ruleset on the current plan, so nothing is a required check there.
+
+Since 2026-12-27 `discord-servers`, `minecraft-discord-notices`, `nicknames` and `red-cogs` run `check` on
+the organization's self-hosted runner (C5.8); Dependabot pull requests stay on GitHub-hosted runners.
+`minecraft-deployment` has not moved yet: its runner image change is open.
 
 ## Git hooks
 
