@@ -190,15 +190,17 @@ function ciOnlyChecks(ownerStandard: string | null): Set<string> {
   return names;
 }
 
-// The owner standard is that owner's `.github` repository's
-// `standards/owner.md`, fetched once per owner: a full-fleet run from one clone
+// The owner standard is that owner's `standards/owner.md`, fetched once per
+// owner: `.github-private` when the repository is private because it describes
+// private machines, otherwise `.github`. A full-fleet run from one clone
 // applies each owner's own policy, not the local one.
 const ownerStandards = new Map<Owner, string | null>();
 
 function ownerStandard(owner: Owner): string | null {
   if (!ownerStandards.has(owner)) {
-    const branch = api(`repos/${owner}/.github`)?.default_branch ?? "main";
-    ownerStandards.set(owner, raw(`${owner}/.github`, "standards/owner.md", branch));
+    const repo = owner === "sakuragaoka-homelab" ? `${owner}/.github-private` : `${owner}/.github`;
+    const branch = api(`repos/${repo}`)?.default_branch ?? "main";
+    ownerStandards.set(owner, raw(repo, "standards/owner.md", branch));
   }
   return ownerStandards.get(owner) ?? null;
 }
@@ -346,7 +348,11 @@ function audit(owner: Owner, listed: any, timing: boolean): Report {
     }
 
     const rulesets = api(`repos/${full}/rulesets`) ?? [];
-    const protectMain = rulesets.find((ruleset: any) => ruleset.name === "protect-main");
+    const protectMain = rulesets.find(
+      (ruleset: any) =>
+        ruleset.name === "protect-main" &&
+        (ruleset.source_type ?? "Repository") === "Repository",
+    );
     if (!protectMain) {
       gaps.push({ rules: ["C2.1"], message: "no protect-main ruleset" });
     } else {
@@ -362,6 +368,10 @@ function audit(owner: Owner, listed: any, timing: boolean): Report {
         const checks = detail.rules?.find((rule: any) => rule.type === "required_status_checks");
         const contexts =
           checks?.parameters?.required_status_checks?.map((check: any) => check.context) ?? [];
+        if (checks?.parameters?.strict_required_status_checks_policy === true) {
+          // Owner standards say off; C2.6 update-branch handles stale branches.
+          gaps.push({ rules: ["C2.6"], message: "ruleset requires up to date" });
+        }
         const hasWorkflows = gh(["api", `repos/${full}/contents/.github/workflows?ref=${def}`]).ok;
         if (hasWorkflows && read("lefthook.yml") !== null && !contexts.includes("hooks")) {
           gaps.push({ rules: ["C7.9"], message: "hooks not required" });

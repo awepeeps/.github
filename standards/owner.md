@@ -167,7 +167,10 @@ network:
 The private repositories have no ruleset on the current plan, so nothing is a required check there.
 
 Since 2026-12-27 `discord-servers`, `minecraft-discord-notices`, `nicknames` and `red-cogs` run `check` on
-the organization's self-hosted runner (C5.8); Dependabot pull requests stay on GitHub-hosted runners.
+the organization's self-hosted runner (C5.8), and since 2027-01-01 the push guard too. Dependabot pull
+requests stay on GitHub-hosted runners, and so do the jobs that wait for `check` before they merge: the
+self-hosted runner takes one job at a time, so a waiting job would block the check. The four repositories
+record this in `docs/exceptions.md`.
 `minecraft-deployment` has not moved yet: its runner image change is open.
 
 ## Git hooks
